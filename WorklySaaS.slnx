@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/BuildingBlocks/Core/">
+    <Project Path="src/BuildingBlocks/Core/Workly.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/Core/Domain/">
+    <File Path="BaseEntity.cs" />
+    <File Path="ITenantEntity.cs" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/AuthService/">
+    <Project Path="src/Services/AuthService/Workly.Auth.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/AuthService/Domain/">
+    <File Path="Tenant.cs" />
+    <File Path="User.cs" />
+  </Folder>
+  <Folder Name="/src/Services/AuthService/Infrastructure/" />
+  <Folder Name="/src/Services/AuthService/Infrastructure/Data/">
+    <File Path="AuthDbContext.cs" />
+  </Folder>
+  <Folder Name="/src/Services/TaskService/">
+    <Project Path="src/Services/TaskService/Workly.Tasks.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/TaskService/Domain/">
+    <File Path="Board.cs" />
+    <File Path="TodoTask.cs" />
+  </Folder>
+  <Folder Name="/src/Services/TaskService/Infrastructure/" />
+  <Folder Name="/src/Services/TaskService/Infrastructure/Data/">
+    <File Path="TasksDbContext.cs" />
+  </Folder>
+  <Folder Name="/src/Web/" />
+</Solution>

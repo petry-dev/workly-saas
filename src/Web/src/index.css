@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background-color: #f3f4f6; /* Sets default light background */
+  color: #111827; /* Sets default text color */
+}

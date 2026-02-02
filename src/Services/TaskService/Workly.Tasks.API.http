@@ -1,0 +1,6 @@
+@Workly.Tasks.API_HostAddress = http://localhost:5147
+
+GET {{Workly.Tasks.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

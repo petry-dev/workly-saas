@@ -1,0 +1,75 @@
+services:
+  # Database infrastructure
+  workly-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: workly-sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=${SQL_PASSWORD}
+    ports:
+      - "${SQL_PORT}:1433"
+    volumes:
+      - sqlvolume:/var/opt/mssql
+    networks:
+      - workly-network
+
+  # Authentication microservice
+  auth-api:
+    build:
+      context: ./src
+      dockerfile: Services/AuthService/Dockerfile
+    container_name: workly-auth
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      - JwtSettings__SecretKey=${JWT_SECRET}
+      - JwtSettings__Issuer=${JWT_ISSUER}
+      - JwtSettings__Audience=${JWT_AUDIENCE}
+    ports:
+      - "5001:8080"
+    depends_on:
+      - workly-db
+    networks:
+      - workly-network
+
+  # Tasks microservice
+  tasks-api:
+    build:
+      context: ./src
+      dockerfile: Services/TaskService/Dockerfile
+    container_name: workly-tasks
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      - JwtSettings__SecretKey=${JWT_SECRET}
+      - JwtSettings__Issuer=${JWT_ISSUER}
+      - JwtSettings__Audience=${JWT_AUDIENCE}
+    ports:
+      - "5002:8080"
+    depends_on:
+      - workly-db
+    networks:
+      - workly-network
+
+  # Frontend application
+  workly-web:
+    build:
+      context: ./src/Web
+      dockerfile: Dockerfile
+    container_name: workly-web
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./src/Web:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5001
+    networks:
+      - workly-network
+
+volumes:
+  sqlvolume:
+
+networks:
+  workly-network:
+    driver: bridge
